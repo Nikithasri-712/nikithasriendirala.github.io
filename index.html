@@ -1,119 +1,745 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Nikitha Sri Endirala | Portfolio</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
-    <link rel="stylesheet" href="styles.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Endirala Nikitha Sri | Portfolio</title>
+  
+  <!-- Dynamic SVG Favicon with initials ENS -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100%25' height='100%25' fill='%230f172a'/%3E%3Ctext x='50%25' y='55%25' font-family='sans-serif' font-weight='bold' font-size='40' fill='%230d9488' dominant-baseline='middle' text-anchor='middle'%3EENS%3C/text%3E%3C/svg%3E">
+
+  <!-- Google Fonts: Space Grotesk & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Space Grotesk', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            accent: {
+              50: '#f0fdfa',
+              100: '#ccfbf1',
+              500: '#0d9488',
+              600: '#0d9488',
+              700: '#0f766e',
+              900: '#115e59',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Scrollbar Styling matching deep space terminal theme */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0b0f19;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #0d9488;
+      border-radius: 4px;
+    }
+    
+    /* Terminal Glow and blink cursor */
+    .terminal-shadow {
+      box-shadow: 0 10px 40px -10px rgba(13, 148, 136, 0.15);
+    }
+    @keyframes blink {
+      50% { opacity: 0; }
+    }
+    .cursor-blink::after {
+      content: '█';
+      animation: blink 1s step-end infinite;
+      color: #0d9488;
+      margin-left: 2px;
+    }
+    
+    /* Responsive adjustment for viewport heights */
+    .panel-height {
+      height: calc(100vh - 120px);
+    }
+    @media (max-width: 768px) {
+      .panel-height {
+        height: auto;
+      }
+    }
+  </style>
 </head>
-<body>
-    <header>
-        <div class="container">
-            <h1>Nikitha Sri Endirala</h1>
-            <p class="contact-info">
-                <span><i class="fas fa-phone"></i> +91 9346971041</span>
-                <span><i class="fas fa-envelope"></i> endiralanikithasri@gmail.com</span>
-                <span><i class="fas fa-map-marker-alt"></i> Hyderabad, Telangana</span>
-            </p>
+<body class="bg-[#0b0f19] text-slate-100 font-sans min-h-screen flex flex-col selection:bg-accent-500 selection:text-white">
+
+  <!-- Top Navigation & Profile Header Bar -->
+  <header class="border-b border-slate-800 bg-[#0d1321] px-6 py-4 flex items-center justify-between sticky top-0 z-30 shrink-0">
+    <div class="flex items-center gap-3">
+      <div class="flex items-center gap-1.5">
+        <span class="w-3 h-3 rounded-full bg-red-500"></span>
+        <span class="w-3 h-3 rounded-full bg-yellow-500"></span>
+        <span class="w-3 h-3 rounded-full bg-green-500"></span>
+      </div>
+      <div class="h-4 w-px bg-slate-800 mx-2"></div>
+      <span class="font-display font-bold text-slate-200 tracking-wide text-sm flex items-center gap-2">
+        nikitha@portfolio:~$ <span class="text-accent-500 font-mono text-xs">v1.2.0</span>
+      </span>
+    </div>
+
+    <!-- Quick Communication Hub -->
+    <div class="flex items-center gap-4">
+      <a href="mailto:nikithasri712@gmail.com" class="text-xs font-mono text-slate-400 hover:text-accent-500 transition-colors hidden sm:flex items-center gap-1.5">
+        <i data-lucide="mail" class="w-3.5 h-3.5 text-accent-500"></i>
+        <span>nikithasri712@gmail.com</span>
+      </a>
+      <a href="tel:+919346971041" class="text-xs font-mono text-slate-400 hover:text-accent-500 transition-colors hidden sm:flex items-center gap-1.5">
+        <i data-lucide="phone" class="w-3.5 h-3.5 text-accent-500"></i>
+        <span>+91 9346971041</span>
+      </a>
+    </div>
+  </header>
+
+  <!-- Main Application Wrapper -->
+  <div class="flex-1 flex flex-col md:flex-row overflow-hidden max-w-7xl mx-auto w-full">
+    
+    <!-- Left Workspace File Tree Panel -->
+    <aside class="w-full md:w-64 bg-[#0d1321]/80 border-r border-b md:border-b-0 border-slate-800 p-4 flex flex-col shrink-0">
+      <div class="flex items-center gap-2 text-xs font-bold text-slate-500 uppercase tracking-wider mb-4">
+        <i data-lucide="folder-git" class="w-4 h-4 text-accent-500"></i>
+        <span>nikitha-analytics-lab</span>
+      </div>
+
+      <!-- File Links / Tabs -->
+      <nav class="space-y-1 flex-1">
+        <button onclick="triggerTerminalOutput('about')" id="btn-about" class="file-btn w-full flex items-center justify-between px-3 py-2.5 rounded-lg bg-slate-800/50 border border-slate-700/50 text-accent-500 font-medium transition-all text-xs font-mono">
+          <span class="flex items-center gap-2">
+            <i data-lucide="file-text" class="w-4 h-4"></i>
+            <span>about_me.sh</span>
+          </span>
+          <span class="text-[9px] text-slate-600">CMD_01</span>
+        </button>
+
+        <button onclick="triggerTerminalOutput('skills')" id="btn-skills" class="file-btn w-full flex items-center justify-between px-3 py-2.5 rounded-lg hover:bg-slate-800/30 text-slate-400 hover:text-slate-200 transition-all text-xs font-mono">
+          <span class="flex items-center gap-2">
+            <i data-lucide="database" class="w-4 h-4"></i>
+            <span>skills.json</span>
+          </span>
+          <span class="text-[9px] text-slate-600">CMD_02</span>
+        </button>
+
+        <button onclick="triggerTerminalOutput('projects')" id="btn-projects" class="file-btn w-full flex items-center justify-between px-3 py-2.5 rounded-lg hover:bg-slate-800/30 text-slate-400 hover:text-slate-200 transition-all text-xs font-mono">
+          <span class="flex items-center gap-2">
+            <i data-lucide="file-code" class="w-4 h-4"></i>
+            <span>projects.py</span>
+          </span>
+          <span class="text-[9px] text-slate-600">CMD_03</span>
+        </button>
+
+        <button onclick="triggerTerminalOutput('experience')" id="btn-experience" class="file-btn w-full flex items-center justify-between px-3 py-2.5 rounded-lg hover:bg-slate-800/30 text-slate-400 hover:text-slate-200 transition-all text-xs font-mono">
+          <span class="flex items-center gap-2">
+            <i data-lucide="briefcase" class="w-4 h-4"></i>
+            <span>experience.log</span>
+          </span>
+          <span class="text-[9px] text-slate-600">CMD_04</span>
+        </button>
+
+        <button onclick="triggerTerminalOutput('education')" id="btn-education" class="file-btn w-full flex items-center justify-between px-3 py-2.5 rounded-lg hover:bg-slate-800/30 text-slate-400 hover:text-slate-200 transition-all text-xs font-mono">
+          <span class="flex items-center gap-2">
+            <i data-lucide="graduation-cap" class="w-4 h-4"></i>
+            <span>education.csv</span>
+          </span>
+          <span class="text-[9px] text-slate-600">CMD_05</span>
+        </button>
+
+        <button onclick="triggerTerminalOutput('certifications')" id="btn-certifications" class="file-btn w-full flex items-center justify-between px-3 py-2.5 rounded-lg hover:bg-slate-800/30 text-slate-400 hover:text-slate-200 transition-all text-xs font-mono">
+          <span class="flex items-center gap-2">
+            <i data-lucide="award" class="w-4 h-4"></i>
+            <span>certifications.json</span>
+          </span>
+          <span class="text-[9px] text-slate-600">CMD_06</span>
+        </button>
+      </nav>
+
+      <!-- Profile Anchors -->
+      <div class="mt-6 pt-4 border-t border-slate-800 space-y-2">
+        <div class="text-xs font-bold text-slate-500 uppercase tracking-wider mb-2">EXTERNAL PATHWAYS</div>
+        <div class="grid grid-cols-2 gap-2 text-xs">
+          <a href="https://github.com" target="_blank" class="flex items-center gap-1.5 px-2 py-1.5 rounded bg-slate-900 border border-slate-800 hover:border-accent-500/50 hover:text-accent-400 transition-all">
+            <i data-lucide="github" class="w-3.5 h-3.5"></i>
+            <span>GitHub</span>
+          </a>
+          <a href="https://linkedin.com" target="_blank" class="flex items-center gap-1.5 px-2 py-1.5 rounded bg-slate-900 border border-slate-800 hover:border-accent-500/50 hover:text-accent-400 transition-all">
+            <i data-lucide="linkedin" class="w-3.5 h-3.5"></i>
+            <span>LinkedIn</span>
+          </a>
         </div>
-    </header>
+      </div>
+    </aside>
 
-    <main class="container">
-        <section class="summary">
-            <h2><i class="fas fa-user"></i> Summary</h2>
-            <p>As a passionate and motivated learner pursuing a career in data science. Personal interest to learn data analysis, visualization, and machine learning motivates me to work with a dynamic team contributing to the same. Deeply committed to continuous learning.</p>
-        </section>
+    <!-- Center Live Terminal & Output Stream Canvas -->
+    <main class="flex-1 flex flex-col bg-[#0b0f19] overflow-hidden">
+      
+      <!-- Live Command Stream Screen -->
+      <section class="flex-1 p-6 md:p-8 overflow-y-auto panel-height relative space-y-6">
+        
+        <!-- Interactive Auto-Type Prompt Header -->
+        <div class="bg-[#0e1626] border border-slate-800 rounded-xl p-4 md:p-6 terminal-shadow">
+          <div class="flex items-center justify-between border-b border-slate-800/80 pb-3 mb-4">
+            <div class="flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full bg-accent-500 animate-pulse"></span>
+              <span class="text-xs font-mono text-slate-400">Terminal Command Stream</span>
+            </div>
+            <span id="active-tag" class="px-2 py-0.5 rounded bg-accent-950 text-accent-400 border border-accent-900/50 text-[10px] font-mono">EXECUTE_READY</span>
+          </div>
 
-        <div class="grid-container">
-            <section class="skills">
-                <h2><i class="fas fa-code"></i> Technical & Soft Skills</h2>
-                <div class="skills-grid">
-                    <div class="skill-category">
-                        <h3>Technical</h3>
-                        <ul>
-                            <li>Python</li>
-                            <li>Microsoft Office</li>
-                            <li>Power BI</li>
-                            <li>IoT</li>
-                        </ul>
-                    </div>
-                    <div class="skill-category">
-                        <h3>Soft Skills</h3>
-                        <ul>
-                            <li>Communication</li>
-                            <li>Adaptability</li>
-                            <li>Teamwork</li>
-                            <li>Organization</li>
-                        </ul>
-                    </div>
-                </div>
-            </section>
-
-            <section class="education">
-                <h2><i class="fas fa-graduation-cap"></i> Education</h2>
-                <div class="education-item">
-                    <h3>B-Tech Data Science</h3>
-                    <p class="institution">Geethanjali College of Engineering and Technology</p>
-                    <p class="period">2023-2027</p>
-                    <ul>
-                        <li>Active participation in academic projects and innovation challenges</li>
-                        <li>Engaged in hackathons and technical competitions</li>
-                    </ul>
-                </div>
-            </section>
+          <!-- Typing Stream Engine -->
+          <div class="font-mono text-sm space-y-2">
+            <div class="flex items-center gap-2">
+              <span class="text-accent-500 font-bold">nikitha@portfolio:~$</span>
+              <span id="simulated-command" class="text-slate-200 cursor-blink"></span>
+            </div>
+          </div>
         </div>
 
-        <section class="participations">
-            <h2><i class="fas fa-trophy"></i> Participations</h2>
-            <div class="participation-grid">
-                <div class="participation-item">
-                    <h3>Gennovate-2024</h3>
-                    <p>Organized by Geethanjali College of Engineering and Technology</p>
-                    <p>Collaborated on a smart bin prototype for efficient waste management.</p>
-                </div>
-                <div class="participation-item">
-                    <h3>Smart India Hackathon-2024</h3>
-                    <p>Organized by MIC & AICTE</p>
-                    <p>Designed characters as part of a team for the Desi Twist game project.</p>
-                </div>
-                <div class="participation-item">
-                    <h3>MSME Idea Hackaton 4.0-2024</h3>
-                    <p>Organized by Ministry of MSME, Govt of India</p>
-                    <p>Conducted market analysis for PAWS-IN-STYLE, a business concept focused on creating leather clothing from agricultural waste.</p>
-                </div>
-                <div class="participation-item">
-                    <h3>Virtu-Innovation Wission</h3>
-                    <p>Axis October-2024</p>
-                    <p>Contributed to a dual battery project for an idea hackathon, focusing on enhanced energy efficiency.</p>
-                </div>
+        <!-- Content Modules Container -->
+        <div id="display-modules">
+          
+          <!-- TAB 1: About Me (Active by default) -->
+          <div id="section-about" class="tab-module space-y-6">
+            <div class="space-y-2">
+              <h1 class="text-3xl md:text-5xl font-display font-bold text-white tracking-tight">
+                Endirala Nikitha Sri
+              </h1>
+              <p class="text-lg text-accent-500 font-mono tracking-wide">
+                B.Tech Computer Science & Engineering (Data Science) Student
+              </p>
             </div>
-        </section>
 
-        <section class="additional-info">
-            <h2><i class="fas fa-info-circle"></i> Additional Information</h2>
-            <div class="info-grid">
-                <div>
-                    <h3>Certifications</h3>
-                    <p>Getting started with Power BI Service</p>
-                </div>
-                <div>
-                    <h3>Languages</h3>
-                    <p>English, Hindi, Telugu</p>
-                </div>
+            <!-- Profile Summary Card -->
+            <div class="bg-[#121b2d] border border-slate-800/80 rounded-xl p-6 relative overflow-hidden group hover:border-accent-500/30 transition-all">
+              <div class="absolute top-0 right-0 p-3 text-[10px] font-mono text-slate-600">CMD_01 // BIO</div>
+              <h3 class="text-sm font-mono text-accent-400 uppercase tracking-widest mb-3">Executive Summary</h3>
+              <p class="text-slate-300 leading-relaxed text-base md:text-lg font-light">
+                Final-year B.Tech CSE (Data Science) student with proficiency in SQL, Python, and Power BI, developed through independent projects and a professional internship. Skilled in cleaning and modeling data to build dashboards that drive business insights.
+              </p>
             </div>
-        </section>
+
+            <!-- Meta Information Chips -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <div class="bg-slate-900/50 border border-slate-800 p-4 rounded-xl flex items-center gap-3">
+                <i data-lucide="map-pin" class="text-accent-500 w-5 h-5 shrink-0"></i>
+                <div>
+                  <div class="text-[10px] text-slate-500 font-mono uppercase">Location</div>
+                  <div class="text-sm font-semibold text-slate-200">Hyderabad, Telangana</div>
+                </div>
+              </div>
+              <div class="bg-slate-900/50 border border-slate-800 p-4 rounded-xl flex items-center gap-3">
+                <i data-lucide="languages" class="text-accent-500 w-5 h-5 shrink-0"></i>
+                <div>
+                  <div class="text-[10px] text-slate-500 font-mono uppercase">Languages</div>
+                  <div class="text-sm font-semibold text-slate-200">English, Hindi, Telugu</div>
+                </div>
+              </div>
+              <div class="bg-slate-900/50 border border-slate-800 p-4 rounded-xl flex items-center gap-3">
+                <i data-lucide="graduation-cap" class="text-accent-500 w-5 h-5 shrink-0"></i>
+                <div>
+                  <div class="text-[10px] text-slate-500 font-mono uppercase">Current Status</div>
+                  <div class="text-sm font-semibold text-slate-200">Final Year (Grad. 2027)</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB 2: Skills Grid -->
+          <div id="section-skills" class="tab-module hidden space-y-6">
+            <div class="border-l-2 border-accent-500 pl-4">
+              <h2 class="text-2xl md:text-3xl font-display font-bold text-white">Skills Registry</h2>
+              <p class="text-sm text-slate-400 font-mono">Structured competencies mapped to business intelligence frameworks</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <!-- Technical Core Card -->
+              <div class="bg-[#121b2d] border border-slate-800/80 rounded-xl p-6">
+                <div class="flex items-center justify-between mb-4 pb-3 border-b border-slate-800">
+                  <span class="font-mono text-xs text-accent-400">01 // CORE STACK</span>
+                  <i data-lucide="cpu" class="w-4 h-4 text-slate-500"></i>
+                </div>
+                
+                <div class="space-y-4">
+                  <div>
+                    <div class="flex justify-between text-xs text-slate-400 mb-1.5 font-mono">
+                      <span>SQL (PostgreSQL)</span>
+                      <span>Advanced Data Querying</span>
+                    </div>
+                    <div class="w-full bg-slate-900 h-2 rounded-full overflow-hidden">
+                      <div class="bg-accent-500 h-full rounded-full" style="width: 85%"></div>
+                    </div>
+                  </div>
+
+                  <div>
+                    <div class="flex justify-between text-xs text-slate-400 mb-1.5 font-mono">
+                      <span>Python (Pandas, NumPy)</span>
+                      <span>Advanced Wrangling & EDA</span>
+                    </div>
+                    <div class="w-full bg-slate-900 h-2 rounded-full overflow-hidden">
+                      <div class="bg-accent-500 h-full rounded-full" style="width: 80%"></div>
+                    </div>
+                  </div>
+
+                  <div>
+                    <div class="flex justify-between text-xs text-slate-400 mb-1.5 font-mono">
+                      <span>Power BI & Tableau</span>
+                      <span>Analytical Dashboards</span>
+                    </div>
+                    <div class="w-full bg-slate-900 h-2 rounded-full overflow-hidden">
+                      <div class="bg-accent-500 h-full rounded-full" style="width: 78%"></div>
+                    </div>
+                  </div>
+
+                  <div>
+                    <div class="flex justify-between text-xs text-slate-400 mb-1.5 font-mono">
+                      <span>Microsoft 365 / Excel</span>
+                      <span>Modeling & Spreadsheets</span>
+                    </div>
+                    <div class="w-full bg-slate-900 h-2 rounded-full overflow-hidden">
+                      <div class="bg-accent-500 h-full rounded-full" style="width: 90%"></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Core Competencies Chips -->
+              <div class="bg-[#121b2d] border border-slate-800/80 rounded-xl p-6 flex flex-col justify-between">
+                <div>
+                  <div class="flex items-center justify-between mb-4 pb-3 border-b border-slate-800">
+                    <span class="font-mono text-xs text-accent-400">02 // METHODOLOGIES</span>
+                    <i data-lucide="check-square" class="w-4 h-4 text-slate-500"></i>
+                  </div>
+                  <div class="flex flex-wrap gap-2">
+                    <span class="px-3 py-1.5 rounded-lg bg-slate-950 border border-slate-800/80 text-xs text-slate-200 font-mono flex items-center gap-1.5">
+                      <span class="w-1.5 h-1.5 bg-accent-500 rounded-full"></span> Data Analysis & Modeling
+                    </span>
+                    <span class="px-3 py-1.5 rounded-lg bg-slate-950 border border-slate-800/80 text-xs text-slate-200 font-mono flex items-center gap-1.5">
+                      <span class="w-1.5 h-1.5 bg-accent-500 rounded-full"></span> Data Visualization
+                    </span>
+                    <span class="px-3 py-1.5 rounded-lg bg-slate-950 border border-slate-800/80 text-xs text-slate-200 font-mono flex items-center gap-1.5">
+                      <span class="w-1.5 h-1.5 bg-accent-500 rounded-full"></span> Data Quality & Accuracy
+                    </span>
+                    <span class="px-3 py-1.5 rounded-lg bg-slate-950 border border-slate-800/80 text-xs text-slate-200 font-mono flex items-center gap-1.5">
+                      <span class="w-1.5 h-1.5 bg-accent-500 rounded-full"></span> Reporting & Documentation
+                    </span>
+                  </div>
+                </div>
+
+                <div class="mt-6 p-4 bg-accent-950/20 rounded-xl border border-accent-900/40 text-xs text-slate-400">
+                  <span class="text-accent-400 font-bold font-mono">Analysis Scope:</span> High precision and rigorous cleanup methods resulting in up to 85% data issue reductions.
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB 3: Projects Container -->
+          <div id="section-projects" class="tab-module hidden space-y-6">
+            <div class="border-l-2 border-accent-500 pl-4">
+              <h2 class="text-2xl md:text-3xl font-display font-bold text-white">Featured Implementations</h2>
+              <p class="text-sm text-slate-400 font-mono">Executable software packages & data pipelines</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <!-- Project 1 -->
+              <div class="bg-[#121b2d] border border-slate-800/80 rounded-xl p-6 hover:border-accent-500/50 transition-all flex flex-col justify-between">
+                <div>
+                  <div class="flex items-center justify-between mb-3">
+                    <span class="text-[10px] font-mono px-2.5 py-1 rounded bg-slate-950 text-accent-400 border border-slate-800/80">PostgreSQL + Power BI</span>
+                    <span class="text-xs text-slate-500 font-mono">01 // PROJECT</span>
+                  </div>
+                  <h3 class="text-lg font-bold text-slate-100 mb-2 font-display">AI Adoption Trends Analysis</h3>
+                  <p class="text-xs text-slate-400 mb-4 font-mono">Analyzed global AI adoption across 9 countries and multiple industrial sectors.</p>
+                  
+                  <ul class="text-slate-300 text-xs space-y-1.5 list-disc list-inside border-l border-slate-800 pl-2">
+                    <li>Imported and structured 100K+ records from Kaggle inside PostgreSQL database.</li>
+                    <li>Reduced data quality abnormalities by 85% through rigorous cleanup & duplicate isolation.</li>
+                    <li>Crafted live Power BI visualizations showcasing strategic adoption metrics.</li>
+                  </ul>
+                </div>
+                <div class="mt-6 pt-4 border-t border-slate-800 flex items-center justify-between">
+                  <span class="text-[10px] text-slate-500 font-mono">Kaggle Pipeline</span>
+                  <a href="https://github.com" target="_blank" class="text-xs text-accent-400 hover:text-accent-500 font-mono flex items-center gap-1">
+                    <span>Source</span>
+                    <i data-lucide="external-link" class="w-3 h-3"></i>
+                  </a>
+                </div>
+              </div>
+
+              <!-- Project 2 -->
+              <div class="bg-[#121b2d] border border-slate-800/80 rounded-xl p-6 hover:border-accent-500/50 transition-all flex flex-col justify-between">
+                <div>
+                  <div class="flex items-center justify-between mb-3">
+                    <span class="text-[10px] font-mono px-2.5 py-1 rounded bg-slate-950 text-accent-400 border border-slate-800/80">Python + Pandas + Matplotlib</span>
+                    <span class="text-xs text-slate-500 font-mono">02 // PROJECT</span>
+                  </div>
+                  <h3 class="text-lg font-bold text-slate-100 mb-2 font-display">Netflix Streaming Trends EDA</h3>
+                  <p class="text-xs text-slate-400 mb-4 font-mono">Executed end-to-end user engagement analysis mapping viewing behaviors.</p>
+                  
+                  <ul class="text-slate-300 text-xs space-y-1.5 list-disc list-inside border-l border-slate-800 pl-2">
+                    <li>Constructed data manipulation pipeline using Pandas to load & filter 9,000+ data rows.</li>
+                    <li>Derived actionable statistical measures for media engagement and content duration.</li>
+                    <li>Rendered high-contrast visualizations via Matplotlib outlining category performances.</li>
+                  </ul>
+                </div>
+                <div class="mt-6 pt-4 border-t border-slate-800 flex items-center justify-between">
+                  <span class="text-[10px] text-slate-500 font-mono">Python Package</span>
+                  <a href="https://github.com" target="_blank" class="text-xs text-accent-400 hover:text-accent-500 font-mono flex items-center gap-1">
+                    <span>Source</span>
+                    <i data-lucide="external-link" class="w-3 h-3"></i>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB 4: Career History -->
+          <div id="section-experience" class="tab-module hidden space-y-6">
+            <div class="border-l-2 border-accent-500 pl-4">
+              <h2 class="text-2xl md:text-3xl font-display font-bold text-white">Experience Audit</h2>
+              <p class="text-sm text-slate-400 font-mono">Chronological history of internships and corporate structures</p>
+            </div>
+
+            <!-- Vertical Timeline Stack -->
+            <div class="space-y-6 relative before:absolute before:inset-y-0 before:left-3.5 before:w-px before:bg-slate-800">
+              
+              <!-- Timeline Item 1 -->
+              <div class="relative pl-10">
+                <span class="absolute left-1.5 top-1.5 w-4 h-4 bg-[#0b0f19] border-2 border-accent-500 rounded-full"></span>
+                <div class="bg-[#121b2d] border border-slate-800/80 rounded-xl p-6">
+                  <div class="flex flex-col md:flex-row md:items-center justify-between gap-2 mb-4">
+                    <div>
+                      <h3 class="text-lg font-bold text-white">Market Research Intern</h3>
+                      <p class="text-accent-400 font-mono text-sm">K12 Hunar</p>
+                    </div>
+                    <span class="text-xs text-slate-400 font-mono px-2.5 py-1 rounded bg-slate-950 border border-slate-800/80 shrink-0 self-start md:self-center">July 2026 - Present</span>
+                  </div>
+                  <ul class="text-slate-300 text-sm space-y-2 list-disc list-inside">
+                    <li>Conducting direct investigations on K-12 schooling trends alongside students, parents, and authorities.</li>
+                    <li>Sourcing unique local telemetry via targeted interviews to trace future business partnerships.</li>
+                    <li>Compiling dynamic research summaries supporting high-level executive strategic decision making.</li>
+                  </ul>
+                </div>
+              </div>
+
+              <!-- Timeline Item 2 -->
+              <div class="relative pl-10">
+                <span class="absolute left-1.5 top-1.5 w-4 h-4 bg-[#0b0f19] border-2 border-accent-500 rounded-full"></span>
+                <div class="bg-[#121b2d] border border-slate-800/80 rounded-xl p-6">
+                  <div class="flex flex-col md:flex-row md:items-center justify-between gap-2 mb-4">
+                    <div>
+                      <h3 class="text-lg font-bold text-white">AI Data Analyst Intern</h3>
+                      <p class="text-accent-400 font-mono text-sm">InAmigos Foundation</p>
+                    </div>
+                    <span class="text-xs text-slate-400 font-mono px-2.5 py-1 rounded bg-slate-950 border border-slate-800/80 shrink-0 self-start md:self-center">June 2026</span>
+                  </div>
+                  <ul class="text-slate-300 text-sm space-y-2 list-disc list-inside">
+                    <li>Mapped non-profit workflows to standardize historical multi-source data records into standard spreadsheets.</li>
+                    <li>Modeled academic and trends indicators post-pandemic, reporting critical performance insights.</li>
+                    <li>Engineered automated visual metric frameworks, speeding up stakeholder review pipelines.</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB 5: Education Credentials -->
+          <div id="section-education" class="tab-module hidden space-y-6">
+            <div class="border-l-2 border-accent-500 pl-4">
+              <h2 class="text-2xl md:text-3xl font-display font-bold text-white">Academic Qualifications</h2>
+              <p class="text-sm text-slate-400 font-mono">Formal education timelines and institutional records</p>
+            </div>
+
+            <div class="space-y-4">
+              <!-- Inst 1 -->
+              <div class="bg-[#121b2d] border border-slate-800/80 rounded-xl p-6 flex flex-col md:flex-row justify-between gap-4">
+                <div class="space-y-1">
+                  <span class="text-xs font-mono text-accent-400">B.TECH IN CSE (DATA SCIENCE)</span>
+                  <h3 class="text-lg font-bold text-white">Geethanjali College of Engineering and Technology</h3>
+                  <p class="text-slate-400 text-sm">Hyderabad, Telangana</p>
+                </div>
+                <div class="text-left md:text-right flex flex-col justify-between">
+                  <span class="text-xs text-slate-500 font-mono bg-slate-950 px-2.5 py-1 rounded border border-slate-800 self-start md:self-end">2023 - 2027</span>
+                  <div class="text-accent-400 font-mono font-bold mt-2 md:mt-0 text-sm">CGPA: 7.31</div>
+                </div>
+              </div>
+
+              <!-- Inst 2 -->
+              <div class="bg-[#121b2d] border border-slate-800/80 rounded-xl p-6 flex flex-col md:flex-row justify-between gap-4">
+                <div class="space-y-1">
+                  <span class="text-xs font-mono text-accent-400">INTERMEDIATE (MPC)</span>
+                  <h3 class="text-lg font-bold text-white">Vision Junior College</h3>
+                  <p class="text-slate-400 text-sm">Hyderabad, Telangana</p>
+                </div>
+                <div class="text-left md:text-right flex flex-col justify-between">
+                  <span class="text-xs text-slate-500 font-mono bg-slate-950 px-2.5 py-1 rounded border border-slate-800 self-start md:self-end">2021 - 2023</span>
+                  <div class="text-accent-400 font-mono font-bold mt-2 md:mt-0 text-sm">Percentage: 85.9%</div>
+                </div>
+              </div>
+
+              <!-- Inst 3 -->
+              <div class="bg-[#121b2d] border border-slate-800/80 rounded-xl p-6 flex flex-col md:flex-row justify-between gap-4">
+                <div class="space-y-1">
+                  <span class="text-xs font-mono text-accent-400">STATE SECONDARY CERTIFICATION</span>
+                  <h3 class="text-lg font-bold text-white">St. Francis De Sales High School</h3>
+                  <p class="text-slate-400 text-sm">Hyderabad, Telangana</p>
+                </div>
+                <div class="text-left md:text-right flex flex-col justify-between">
+                  <span class="text-xs text-slate-500 font-mono bg-slate-950 px-2.5 py-1 rounded border border-slate-800 self-start md:self-end">2020 - 2021</span>
+                  <div class="text-accent-400 font-mono font-bold mt-2 md:mt-0 text-sm">CGPA: 9.5</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB 6: Certifications -->
+          <div id="section-certifications" class="tab-module hidden space-y-6">
+            <div class="border-l-2 border-accent-500 pl-4">
+              <h2 class="text-2xl md:text-3xl font-display font-bold text-white">Certifications & Leadership</h2>
+              <p class="text-sm text-slate-400 font-mono">External reviews and academic innovation programs</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <!-- Cert Card -->
+              <div class="bg-[#121b2d] border border-slate-800/80 rounded-xl p-6">
+                <div class="flex items-center gap-2 mb-4 pb-3 border-b border-slate-800">
+                  <i data-lucide="award" class="w-5 h-5 text-accent-500"></i>
+                  <h3 class="font-mono text-xs text-slate-300">PROFESSIONAL LICENSES</h3>
+                </div>
+                <div class="p-4 bg-slate-950 rounded-lg border border-slate-800">
+                  <span class="text-[10px] text-slate-500 font-mono">June 2026</span>
+                  <h4 class="text-white font-bold mt-1 text-base font-display">Data Analytics - Job Simulation</h4>
+                  <p class="text-accent-400 text-xs font-mono mb-2">Deloitte</p>
+                  <p class="text-slate-400 text-xs leading-relaxed">Conducted practical industry modules representing enterprise database cleaning, report drafting, and presentation structure.</p>
+                </div>
+              </div>
+
+              <!-- Extra Activities -->
+              <div class="bg-[#121b2d] border border-slate-800/80 rounded-xl p-6 flex flex-col justify-between">
+                <div>
+                  <div class="flex items-center gap-2 mb-4 pb-3 border-b border-slate-800">
+                    <i data-lucide="users" class="w-5 h-5 text-accent-500"></i>
+                    <h3 class="font-mono text-xs text-slate-300">HACKATHONS & LEADERSHIP</h3>
+                  </div>
+                  <div>
+                    <span class="text-[10px] text-slate-500 font-mono">Smart India Hackathon</span>
+                    <h4 class="text-white font-bold text-base font-display mt-0.5">VR Education System for School Students</h4>
+                    <p class="text-slate-400 text-xs mt-2 leading-relaxed">
+                      Sourced client requirements and prepared actionable database structures supporting educational VR software. Managed timelines with a 4-member agile team.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- Bottom Interactive Command Shell Panel -->
+      <footer class="bg-[#080d16] border-t border-slate-800 p-4 font-mono text-xs select-none shrink-0">
+        <div class="flex items-center justify-between border-b border-slate-800 pb-2 mb-2 text-[10px] text-slate-500">
+          <div class="flex items-center gap-3">
+            <span class="text-accent-500 font-bold flex items-center gap-1.5">
+              <span class="w-1.5 h-1.5 rounded-full bg-accent-500 animate-pulse"></span>
+              LIVE CONSOLE
+            </span>
+            <span>|</span>
+            <span>bash / local-kernel</span>
+          </div>
+          <button onclick="clearShellLogs()" class="hover:text-slate-300 transition-colors">clear logs</button>
+        </div>
+
+        <!-- CLI Output Buffer -->
+        <div id="shell-container" class="h-28 overflow-y-auto mb-2 space-y-1 select-text">
+          <div class="text-slate-500">System diagnostic complete... OK.</div>
+          <div class="text-slate-400">Interactive terminal listening. Type <span class="text-accent-400 font-bold">help</span> to list commands.</div>
+          <div id="shell-history" class="space-y-1"></div>
+        </div>
+
+        <!-- Prompt input line -->
+        <div class="flex items-center gap-2 bg-[#05080e] rounded border border-slate-800 px-3 py-1.5">
+          <span class="text-accent-500 font-bold">nikitha@portfolio:~$</span>
+          <input type="text" id="shell-input" class="flex-1 bg-transparent border-none outline-none focus:ring-0 text-slate-100 placeholder-slate-700" placeholder="Type a command and press Enter..." autocomplete="off">
+        </div>
+      </footer>
+
     </main>
+  </div>
 
-    <footer>
-        <div class="container">
-            <p>&copy; 2024 Nikitha Sri Endirala. All rights reserved.</p>
-        </div>
-    </footer>
+  <script>
+    // Module mappings to file names
+    const commandToFilename = {
+      'about': 'about_me.sh',
+      'skills': 'skills.json',
+      'projects': 'projects.py',
+      'experience': 'experience.log',
+      'education': 'education.csv',
+      'certifications': 'certifications.json'
+    };
 
-    <script src="script.js"></script>
+    // Simulated typing engine logic
+    let typingTimer = null;
+
+    function simulateTypingCommand(targetModule) {
+      const commandString = `cat ${commandToFilename[targetModule]}`;
+      const element = document.getElementById('simulated-command');
+      
+      // Stop ongoing typing
+      if (typingTimer) clearInterval(typingTimer);
+      
+      element.innerHTML = '';
+      let charIndex = 0;
+      
+      document.getElementById('active-tag').innerText = 'EXECUTING_CMD';
+      document.getElementById('active-tag').classList.replace('text-accent-400', 'text-yellow-500');
+
+      typingTimer = setInterval(() => {
+        if (charIndex < commandString.length) {
+          element.innerHTML += commandString.charAt(charIndex);
+          charIndex++;
+        } else {
+          clearInterval(typingTimer);
+          document.getElementById('active-tag').innerText = 'COMMAND_OK';
+          document.getElementById('active-tag').classList.replace('text-yellow-500', 'text-accent-400');
+          revealTargetModule(targetModule);
+        }
+      }, 35);
+    }
+
+    // Swapping modules physically inside container
+    function revealTargetModule(targetId) {
+      document.querySelectorAll('.tab-module').forEach(el => {
+        el.classList.add('hidden');
+      });
+      document.getElementById(`section-${targetId}`).classList.remove('hidden');
+    }
+
+    // Switch handler triggered by click
+    function triggerTerminalOutput(moduleId) {
+      // Manage active highlights in sidebar
+      document.querySelectorAll('.file-btn').forEach(btn => {
+        btn.classList.remove('bg-slate-800/50', 'text-accent-500', 'border-slate-700/50');
+        btn.classList.add('hover:bg-slate-800/30', 'text-slate-400');
+      });
+
+      const activeBtn = document.getElementById(`btn-${moduleId}`);
+      if (activeBtn) {
+        activeBtn.classList.add('bg-slate-800/50', 'text-accent-500', 'border-slate-700/50');
+        activeBtn.classList.remove('hover:bg-slate-800/30', 'text-slate-400');
+      }
+
+      simulateTypingCommand(moduleId);
+    }
+
+    // Console / Shell interpreter
+    const shellInput = document.getElementById('shell-input');
+    const shellHistory = document.getElementById('shell-history');
+    const shellContainer = document.getElementById('shell-container');
+
+    shellInput.addEventListener('keydown', function(event) {
+      if (event.key === 'Enter') {
+        const fullCmd = shellInput.value.trim();
+        if (fullCmd) {
+          processShellCommand(fullCmd);
+          shellInput.value = '';
+        }
+      }
+    });
+
+    function processShellCommand(input) {
+      const sanitized = input.toLowerCase().trim();
+      
+      // Append command prompt
+      const promptLine = document.createElement('div');
+      promptLine.className = 'font-bold';
+      promptLine.innerHTML = `<span class="text-accent-500">nikitha@portfolio:~$</span> <span class="text-slate-200">${input}</span>`;
+      shellHistory.appendChild(promptLine);
+
+      const responseLine = document.createElement('div');
+      responseLine.className = 'text-slate-400 pl-4 border-l border-slate-800 whitespace-pre-wrap leading-relaxed';
+
+      switch(sanitized) {
+        case 'help':
+          responseLine.innerHTML = `Available CLI directives:
+  <span class="text-accent-400">help</span>             - List terminal commands
+  <span class="text-accent-400">cat about_me.sh</span>    - View executive bio summary
+  <span class="text-accent-400">cat skills.json</span>    - View core stack proficiency
+  <span class="text-accent-400">cat projects.py</span>    - View engineering project catalog
+  <span class="text-accent-400">cat experience.log</span> - View internship timelines
+  <span class="text-accent-400">cat education.csv</span>  - View school academic history
+  <span class="text-accent-400">clear</span>            - Clear shell command history`;
+          break;
+        case 'cat about_me.sh':
+          responseLine.innerHTML = `Running about_me.sh...
+Endirala Nikitha Sri - B.Tech CSE (Data Science) Student. 
+Proficient in PostgreSQL, Pandas, NumPy, Power BI, and analytics reporting.`;
+          triggerTerminalOutput('about');
+          break;
+        case 'cat skills.json':
+          responseLine.innerHTML = `Parsing skills.json...
+- Technical: SQL (PostgreSQL), Python (Pandas, NumPy), Power BI, Tableau, Excel
+- Core: Data Modeling, Visualizations, Quality, Reporting`;
+          triggerTerminalOutput('skills');
+          break;
+        case 'cat projects.py':
+          responseLine.innerHTML = `Executing projects.py...
+- AI Adoption Trends Analysis (Kaggle | PostgreSQL | Power BI) -> 85% reduction in issues
+- Netflix Streaming Trends EDA (Python | Pandas | Matplotlib) -> 9,000+ data rows analyzed`;
+          triggerTerminalOutput('projects');
+          break;
+        case 'cat experience.log':
+          responseLine.innerHTML = `Reading experience.log...
+- Market Research Intern @ K12 Hunar (July 2026 - Present)
+- AI Data Analyst Intern @ InAmigos Foundation (June 2026)`;
+          triggerTerminalOutput('experience');
+          break;
+        case 'cat education.csv':
+          responseLine.innerHTML = `Reading education.csv...
+- B.Tech CSE Data Science @ GCET Hyderabad | CGPA: 7.31 (2023 - 2027)
+- Intermediate MPC @ Vision Junior College | 85.9% (2021 - 2023)
+- Secondary SSC @ St. Francis De Sales | CGPA: 9.5 (2020 - 2021)`;
+          triggerTerminalOutput('education');
+          break;
+        case 'clear':
+          clearShellLogs();
+          return;
+        default:
+          responseLine.innerHTML = `<span class="text-red-400">Error: command not found: '${input}'</span>. Type <span class="text-accent-400">help</span> for support.`;
+      }
+
+      shellHistory.appendChild(responseLine);
+      shellContainer.scrollTop = shellContainer.scrollHeight;
+    }
+
+    function clearShellLogs() {
+      shellHistory.innerHTML = '';
+      shellContainer.scrollTop = 0;
+    }
+
+    // Auto trigger initial load simulation
+    window.onload = function() {
+      simulateTypingCommand('about');
+    };
+
+    // Auto initialize Lucide Icons
+    lucide.createIcons();
+  </script>
 </body>
 </html>
