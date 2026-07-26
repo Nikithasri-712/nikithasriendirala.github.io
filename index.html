@@ -3,106 +3,264 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Nikitha Sri Endirala | Portfolio</title>
+    <title>Nikitha Sri Endirala | Data Science Portfolio</title>
+    <meta name="description" content="Portfolio of Nikitha Sri Endirala - Data Science Student and aspiring data analyst">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-    <header>
+    <nav class="navbar">
         <div class="container">
-            <h1>Nikitha Sri Endirala</h1>
-            <p class="contact-info">
-                <span><i class="fas fa-phone"></i> +91 9346971041</span>
-                <span><i class="fas fa-envelope"></i> endiralanikithasri@gmail.com</span>
-                <span><i class="fas fa-map-marker-alt"></i> Hyderabad, Telangana</span>
-            </p>
+            <div class="nav-brand">
+                <span class="logo">NSE</span>
+                <span class="brand-name">Nikitha Sri</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="#home" class="nav-link">Home</a></li>
+                <li><a href="#about" class="nav-link">About</a></li>
+                <li><a href="#skills" class="nav-link">Skills</a></li>
+                <li><a href="#education" class="nav-link">Education</a></li>
+                <li><a href="#experience" class="nav-link">Experience</a></li>
+                <li><a href="#participations" class="nav-link">Participations</a></li>
+                <li><a href="#contact" class="nav-link">Contact</a></li>
+            </ul>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
         </div>
-    </header>
+    </nav>
+
+    <section id="home" class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-text">
+                    <p class="hero-greeting">Hello, I'm</p>
+                    <h1 class="hero-title">Nikitha Sri Endirala</h1>
+                    <h2 class="hero-subtitle">Data Science Student</h2>
+                    <p class="hero-description">
+                        Final-year B.Tech CSE (Data Science) student with proficiency in SQL, Python, and Power BI, developed through independent projects and a professional internship.
+                    </p>
+                    <div class="hero-buttons">
+                        <a href="#contact" class="btn btn-primary">Get In Touch</a>
+                        <a href="#about" class="btn btn-secondary">Learn More</a>
+                    </div>
+                    <div class="hero-social">
+                        <a href="mailto:nikithasri712@gmail.com" class="social-link" aria-label="Email">
+                            <i class="fas fa-envelope"></i>
+                        </a>
+                        <a href="https://www.linkedin.com/in/nikitha-sri-endirala/" target="_blank" class="social-link" aria-label="LinkedIn">
+                            <i class="fab fa-linkedin"></i>
+                        </a>
+                        <a href="https://github.com/Nikithasri-712" target="_blank" class="social-link" aria-label="GitHub">
+                            <i class="fab fa-github"></i>
+                        </a>
+                    </div>
+                </div>
+                <div class="hero-image">
+                    <div class="image-placeholder">
+                        <i class="fas fa-user-circle"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
 
     <main class="container">
-        <section class="summary">
-            <h2><i class="fas fa-user"></i> Summary</h2>
-            <p>As a passionate and motivated learner pursuing a career in data science. Personal interest to learn data analysis, visualization, and machine learning motivates me to work with a dynamic team contributing to the same. Deeply committed to continuous learning.</p>
+        <section id="about" class="about">
+            <div class="section-header">
+                <h2>About Me</h2>
+                <div class="section-divider"></div>
+            </div>
+            <p class="about-text">
+                As a passionate and motivated learner pursuing a career in data science, I am deeply interested in 
+                data analysis, visualization, and machine learning. My motivation drives me to work with dynamic teams 
+                contributing to innovative projects. I am deeply committed to continuous learning and professional growth.
+            </p>
         </section>
 
-        <div class="grid-container">
-            <section class="skills">
-                <h2><i class="fas fa-code"></i> Technical & Soft Skills</h2>
-                <div class="skills-grid">
-                    <div class="skill-category">
-                        <h3>Technical</h3>
-                        <ul>
-                            <li>Python</li>
-                            <li>Microsoft Office</li>
-                            <li>Power BI</li>
-                            <li>IoT</li>
-                        </ul>
+        <section id="skills" class="skills-section">
+            <div class="section-header">
+                <h2>Skills & Expertise</h2>
+                <div class="section-divider"></div>
+            </div>
+            <div class="skills-grid">
+                <div class="skill-card">
+                    <div class="skill-icon">
+                        <i class="fas fa-code"></i>
                     </div>
-                    <div class="skill-category">
-                        <h3>Soft Skills</h3>
-                        <ul>
-                            <li>Communication</li>
-                            <li>Adaptability</li>
-                            <li>Teamwork</li>
-                            <li>Organization</li>
-                        </ul>
-                    </div>
-                </div>
-            </section>
-
-            <section class="education">
-                <h2><i class="fas fa-graduation-cap"></i> Education</h2>
-                <div class="education-item">
-                    <h3>B-Tech Data Science</h3>
-                    <p class="institution">Geethanjali College of Engineering and Technology</p>
-                    <p class="period">2023-2027</p>
-                    <ul>
-                        <li>Active participation in academic projects and innovation challenges</li>
-                        <li>Engaged in hackathons and technical competitions</li>
+                    <h3>Technical Skills</h3>
+                    <ul class="skill-list">
+                        <li>SQL</li>
+                        <li>Python</li>
+                        <li>Power BI</li>
+                        <li>Microsoft Office</li>
+                        <li>Data Analysis</li>
+                        <li>Data Visualization</li>
                     </ul>
                 </div>
-            </section>
-        </div>
-
-        <section class="participations">
-            <h2><i class="fas fa-trophy"></i> Participations</h2>
-            <div class="participation-grid">
-                <div class="participation-item">
-                    <h3>Gennovate-2024</h3>
-                    <p>Organized by Geethanjali College of Engineering and Technology</p>
-                    <p>Collaborated on a smart bin prototype for efficient waste management.</p>
-                </div>
-                <div class="participation-item">
-                    <h3>Smart India Hackathon-2024</h3>
-                    <p>Organized by MIC & AICTE</p>
-                    <p>Designed characters as part of a team for the Desi Twist game project.</p>
-                </div>
-                <div class="participation-item">
-                    <h3>MSME Idea Hackaton 4.0-2024</h3>
-                    <p>Organized by Ministry of MSME, Govt of India</p>
-                    <p>Conducted market analysis for PAWS-IN-STYLE, a business concept focused on creating leather clothing from agricultural waste.</p>
-                </div>
-                <div class="participation-item">
-                    <h3>Virtu-Innovation Wission</h3>
-                    <p>Axis October-2024</p>
-                    <p>Contributed to a dual battery project for an idea hackathon, focusing on enhanced energy efficiency.</p>
+                <div class="skill-card">
+                    <div class="skill-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h3>Soft Skills</h3>
+                    <ul class="skill-list">
+                        <li>Communication</li>
+                        <li>Adaptability</li>
+                        <li>Teamwork</li>
+                        <li>Organization</li>
+                        <li>Problem Solving</li>
+                        <li>Critical Thinking</li>
+                    </ul>
                 </div>
             </div>
         </section>
 
-        <section class="additional-info">
-            <h2><i class="fas fa-info-circle"></i> Additional Information</h2>
-            <div class="info-grid">
-                <div>
-                    <h3>Certifications</h3>
-                    <p>Getting started with Power BI Service</p>
+        <section id="education" class="education-section">
+            <div class="section-header">
+                <h2>Education</h2>
+                <div class="section-divider"></div>
+            </div>
+            <div class="education-card">
+                <div class="education-icon">
+                    <i class="fas fa-graduation-cap"></i>
                 </div>
-                <div>
-                    <h3>Languages</h3>
-                    <p>English, Hindi, Telugu</p>
+                <div class="education-content">
+                    <h3>B-Tech in Data Science</h3>
+                    <p class="institution">Geethanjali College of Engineering and Technology</p>
+                    <p class="period">2023 - 2027</p>
+                    <ul class="education-achievements">
+                        <li>Active participation in academic projects and innovation challenges</li>
+                        <li>Engaged in hackathons and technical competitions</li>
+                        <li>Consistent academic performance</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="education-card">
+                <div class="education-icon">
+                    <i class="fas fa-school"></i>
+                </div>
+                <div class="education-content">
+                    <h3>Intermediate (MPC)</h3>
+                    <p class="institution">Vision Junior College</p>
+                    <p class="period">2021 - 2023</p>
+                </div>
+            </div>
+            <div class="education-card">
+                <div class="education-icon">
+                    <i class="fas fa-book"></i>
+                </div>
+                <div class="education-content">
+                    <h3>SSC</h3>
+                    <p class="institution">St. Francis De Sales High School</p>
+                    <p class="period">2020 - 2021</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="experience" class="experience-section">
+            <div class="section-header">
+                <h2>Experience</h2>
+                <div class="section-divider"></div>
+            </div>
+            <div class="education-card">
+                <div class="education-icon">
+                    <i class="fas fa-briefcase"></i>
+                </div>
+                <div class="education-content">
+                    <h3>AI Data Analytics Intern</h3>
+                    <p class="institution">InAmigos Foundation</p>
+                    <p class="period">June 2026 - June 2026</p>
+                    <ul class="education-achievements">
+                        <li>Built a structured Excel database of NGOs across India, mapping out volunteer opportunities and key organizational details to support the foundation's outreach efforts</li>
+                        <li>Analyzed post-COVID education trends using AI-assisted research methods, and wrote up findings in a comprehensive report</li>
+                        <li>Documented patterns in NGO growth and evolution across sectors, contributing an additional reference document for the foundation's internal use</li>
+                        <li>Worked independently over a 2-week internship, combining research, data organization, and written analysis in a fast-paced remote setting</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section id="participations" class="participations-section">
+            <div class="section-header">
+                <h2>Participations & Achievements</h2>
+                <div class="section-divider"></div>
+            </div>
+            <div class="participations-grid">
+                <div class="participation-card">
+                    <div class="card-icon">
+                        <i class="fas fa-lightbulb"></i>
+                    </div>
+                    <h3>Gennovate-2024</h3>
+                    <p class="organizer">Geethanjali College of Engineering and Technology</p>
+                    <p class="description">Collaborated on a smart bin prototype for efficient waste management.</p>
+                </div>
+                <div class="participation-card">
+                    <div class="card-icon">
+                        <i class="fas fa-laptop-code"></i>
+                    </div>
+                    <h3>Smart India Hackathon-2024</h3>
+                    <p class="organizer">MIC & AICTE</p>
+                    <p class="description">Designed characters as part of a team for the Desi Twist game project.</p>
+                </div>
+                <div class="participation-card">
+                    <div class="card-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h3>MSME Idea Hackathon 4.0-2024</h3>
+                    <p class="organizer">Ministry of MSME, Govt of India</p>
+                    <p class="description">Conducted market analysis for PAWS-IN-STYLE, a business concept focused on creating leather clothing from agricultural waste.</p>
+                </div>
+                <div class="participation-card">
+                    <div class="card-icon">
+                        <i class="fas fa-battery-full"></i>
+                    </div>
+                    <h3>Virtu-Innovation Wission</h3>
+                    <p class="organizer">Axis October-2024</p>
+                    <p class="description">Contributed to a dual battery project for an idea hackathon, focusing on enhanced energy efficiency.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact" class="contact-section">
+            <div class="section-header">
+                <h2>Get In Touch</h2>
+                <div class="section-divider"></div>
+            </div>
+            <div class="contact-content">
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <div class="contact-details">
+                            <h3>Email</h3>
+                            <p>nikithasri712@gmail.com</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
+                        <div class="contact-details">
+                            <h3>Location</h3>
+                            <p>Hyderabad, Telangana</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="additional-info">
+                    <div class="info-item">
+                        <h3>Certifications</h3>
+                        <p>Getting started with Power BI Service</p>
+                    </div>
+                    <div class="info-item">
+                        <h3>Languages</h3>
+                        <p>English, Hindi, Telugu</p>
+                    </div>
                 </div>
             </div>
         </section>
@@ -110,7 +268,20 @@
 
     <footer>
         <div class="container">
-            <p>&copy; 2024 Nikitha Sri Endirala. All rights reserved.</p>
+            <div class="footer-content">
+                <p>&copy; 2024 Nikitha Sri Endirala. All rights reserved.</p>
+                <div class="footer-social">
+                    <a href="mailto:nikithasri712@gmail.com" aria-label="Email">
+                        <i class="fas fa-envelope"></i>
+                    </a>
+                    <a href="https://www.linkedin.com/in/nikitha-sri-endirala/" target="_blank" aria-label="LinkedIn">
+                        <i class="fab fa-linkedin"></i>
+                    </a>
+                    <a href="https://github.com/Nikithasri-712" target="_blank" aria-label="GitHub">
+                        <i class="fab fa-github"></i>
+                    </a>
+                </div>
+            </div>
         </div>
     </footer>
 
