@@ -212,6 +212,19 @@ body {
     max-width: 500px;
 }
 
+.hero-character {
+    width: min(100%, 520px);
+    margin: 0 auto;
+    animation: slideInRight 0.8s ease-out;
+}
+
+.hero-character img {
+    width: 100%;
+    height: auto;
+    display: block;
+    object-fit: contain;
+}
+
 .hero-buttons {
     display: flex;
     gap: 1rem;
@@ -425,13 +438,64 @@ section {
     box-shadow: var(--shadow-sm);
 }
 
+.about-content {
+    display: grid;
+    grid-template-columns: minmax(220px, 0.7fr) 1.3fr;
+    gap: 3rem;
+    align-items: center;
+}
+
+.about-image {
+    width: min(100%, 300px);
+}
+
+.about-details {
+    min-width: 0;
+}
+
+.about-headlines {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.about-headline {
+    padding: 1rem;
+    border-left: 3px solid var(--accent-primary);
+    background: var(--bg-primary);
+    border-radius: 8px;
+}
+
+.about-headline h3 {
+    margin: 0 0 0.35rem;
+    color: var(--accent-primary);
+    font-size: 0.95rem;
+}
+
+.about-headline p {
+    margin: 0;
+    color: var(--text-primary);
+    font-size: 0.95rem;
+    overflow-wrap: anywhere;
+}
+
+.about-headline a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.about-headline a:hover {
+    color: var(--accent-primary);
+}
+
 .about-text {
     font-size: 1.1rem;
     line-height: 1.8;
     color: var(--text-secondary);
-    text-align: center;
+    text-align: left;
     max-width: 800px;
-    margin: 0 auto;
+    margin: 0;
 }
 
 /* Skills Section */
@@ -826,8 +890,13 @@ body code {
         gap: 2rem;
     }
 
-    .hero-image {
-        width: min(100%, 360px);
+    .hero-character {
+        width: min(100%, 460px);
+    }
+
+    .about-content {
+        grid-template-columns: minmax(200px, 0.8fr) 1.2fr;
+        gap: 2rem;
     }
 
     .contact-content {
@@ -846,6 +915,12 @@ body code {
         gap: 1.25rem;
     }
 
+    .hero-character {
+        width: 100%;
+        max-width: 340px;
+        justify-self: end;
+    }
+
     .hero-description {
         font-size: 0.95rem;
         margin-left: 0;
@@ -853,11 +928,20 @@ body code {
         margin-bottom: 0;
     }
 
-    .hero-image {
+    .about-content {
+        grid-template-columns: minmax(150px, 0.65fr) 1.35fr;
+        gap: 1.5rem;
+    }
+
+    .about-image {
         width: 100%;
-        max-width: 280px;
+        max-width: 210px;
         margin: 0;
-        justify-self: end;
+    }
+
+    .about-text {
+        font-size: 1rem;
+        text-align: left;
     }
 
     .nav-menu {
@@ -917,6 +1001,24 @@ body code {
     .hero-content {
         grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
         gap: 0.75rem;
+    }
+
+    .about {
+        padding: 1.5rem 1rem;
+    }
+
+    .about-content {
+        grid-template-columns: minmax(110px, 0.65fr) minmax(0, 1.35fr);
+        gap: 0.75rem;
+    }
+
+    .about-image {
+        max-width: 150px;
+    }
+
+    .about-text {
+        font-size: 0.82rem;
+        line-height: 1.55;
     }
 
     .hero-title {
